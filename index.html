@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DragonSaddles | Экипировка для полета</title>
+    <style>
+        :root {
+            --primary-color: #d4af37; /* Золотой */
+            --bg-color: #1a1a1d;      /* Темный фон */
+            --card-bg: #2c2c30;       /* Фон карточки */
+            --text-color: #f0f0f0;
+            --accent-red: #c0392b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1577493340887-b7bfff550144?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--primary-color);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.3s, background 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #f1c40f;
+        }
+
+        /* Controls */
+        .controls {
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 20px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: #000;
+        }
+
+        /* Gallery Grid */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+        }
+
+        .dragon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .dragon-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .dragon-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-image {
+            height: 200px;
+            background-color: #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #666;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Заглушки изображений через CSS градиенты для примера */
+        .img-fire { background: linear-gradient(45deg, #c0392b, #e67e22); }
+        .img-ice { background: linear-gradient(45deg, #2980b9, #ecf0f1); }
+        .img-earth { background: linear-gradient(45deg, #27ae60, #f1c40f); }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .saddle-tag {
+            display: inline-block;
+            background-color: #444;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            float: right;
+            color: #fff;
+        }
+
+        footer {
+            background-color: #000;
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            border-top: 1px solid #333;
+        }
+
+        /* Анимация появления */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dragon-card {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dragon Saddles</h1>
+        <p class="subtitle">Лучшие седла для ваших крылатых companions. Безопасность, комфорт и стиль в полете.</p>
+        <button class="btn" onclick="scrollToGallery()">Выбрать седло</button>
+    </header>
+
+    <div class="controls">
+        <button class="filter-btn active" onclick="filterDragons('all')">Все</button>
+        <button class="filter-btn" onclick="filterDragons('fire')">Огненные</button>
+        <button class="filter-btn" onclick="filterDragons('ice')">Ледяные</button>
+        <button class="filter-btn" onclick="filterDragons('earth')">Земляные</button>
+    </div>
+
+    <div class="container" id="gallery">
+        <div class="dragon-grid" id="dragonGrid">
+            <!-- Карточки будут добавлены через JS -->
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Dragon Saddles Co. Полет нормальный.</p>
+    </footer>
+
+    <script>
+        // Данные о драконах и седлах
+        const dragons = [
+            {
+                id: 1,
+                name: "Обсидиановый Громовержец",
+                type: "fire",
+                saddle: "Термостойкое кожаное седло",
+                price: "500 золотых",
+                desc: "Идеально для вулканических регионов. Оснащено ремнями безопасности из чешуи."
+            },
+            {
+                id: 2,
+                name: "Северный Ледяной Дух",
+                type: "ice",
+                saddle: "Меховое седло с подогревом",
+                price: "450 золотых",
+                desc: "Не даст вам замерзнуть на высоте 5000 метров. Мягкая подкладка из шкур йети."
+            },
+            {
+                id: 3,
+                name: "Изумрудный Страж Леса",
+                type: "earth",
+                saddle: "Эргономичное туристическое",
+                price: "300 золотых",
+                desc: "Легкое и прочное. Отлично подходит для длительных прогулок над кронами деревьев."
+            },
+            {
+                id: 4,
+                name: "Багровый Ужас",
+                type: "fire",
+                saddle: "Боевое седло с упорами",
+                price: "700 золотых",
+                desc: "Для всадников-воинов. Имеет крепления для копья и дополнительную защиту ног."
+            },
+            {
+                id: 5,
+                name: "Сапфировая Виверна",
+                type: "ice",
+                saddle: "Гоночное облегченное",
+                price: "600 золотых",
+                desc: "Минимум веса, максимум скорости. Только для опытных наездников."
+            },
+            {
+                id: 6,
+                name: "Каменный Горгулья",
+                type: "earth",
+                saddle: "Усиленное грузовое",
+                price: "350 золотых",
+                desc: "Выдерживает большие нагрузки. Идеально для транспортировки руды или припасов."
+            }
+        ];
+
+        const grid = document.getElementById('dragonGrid');
+        const buttons = document.querySelectorAll('.filter-btn');
+
+        // Функция отрисовки карточек
+        function renderDragons(filter = 'all') {
+            grid.innerHTML = '';
+            
+            const filteredData = filter === 'all' 
+                ? dragons 
+                : dragons.filter(d => d.type === filter);
+
+            filteredData.forEach(dragon => {
+                const card = document.createElement('div');
+                card.className = 'dragon-card';
+                
+                // Определение класса для цвета фона заглушки
+                let imgClass = '';
+                if(dragon.type === 'fire') imgClass = 'img-fire';
+                if(dragon.type === 'ice') imgClass = 'img-ice';
+                if(dragon.type === 'earth') imgClass = 'img-earth';
+
+                card.innerHTML = `
+                    <div class="card-image ${imgClass}">
+                        🐉
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">${dragon.name}</h3>
+                        <span class="saddle-tag">${dragon.saddle}</span>
+                        <p style="font-size: 0.9rem; color: #ccc; margin-bottom: 15px;">${dragon.desc}</p>
+                        <div style="overflow: hidden;">
+                            <span class="price">${dragon.price}</span>
+                            <button class="btn" style="padding: 5px 15px; font-size: 0.8rem;" onclick="alert('Вы выбрали седло для ${dragon.name}!')">Купить</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Функция фильтрации
+        function filterDragons(type) {
+            // Обновление активной кнопки
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            renderDragons(type);
+        }
+
+        // Скролл к галерее
+        function scrollToGallery() {
+            document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Инициализация
+        renderDragons();
+
+    </script>
+</body>
+</html>
